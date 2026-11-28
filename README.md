@@ -139,4 +139,4 @@ https://portfolio-backend-65hb.onrender.com
 
 ---
 
-*This project demonstrates backend development, database integration, REST API design, authentication, email integration, and cloud deployment.*
+

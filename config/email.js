@@ -1,17 +1,25 @@
 
-const nodemailer = require("nodemailer");
+const { Resend } = require("resend");
 
-const transporter = nodemailer.createTransport({
-  host: "smtp.gmail.com",
-  port: 465,
-  secure: true,
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_APP_PASSWORD,
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+const transporter = {
+  sendMail: async ({ to, replyTo, subject, text, html }) => {
+    const { data, error } = await resend.emails.send({
+      from: "Portfolio Website <onboarding@resend.dev>",
+      to,
+      replyTo,
+      subject,
+      text,
+      html,
+    });
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    return data;
   },
-  connectionTimeout: 30000,
-  greetingTimeout: 30000,
-  socketTimeout: 30000,
-});
+};
 
 module.exports = transporter;

@@ -3,6 +3,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const crypto = require("crypto");
 const Contact = require("../models/Contact");
+const transporter = require("../config/email");
 
 const router = express.Router();
 
@@ -116,6 +117,7 @@ router.post("/", async (req, res, next) => {
       });
     }
 
+    // Save the contact message to MongoDB.
     const savedContact = await Contact.create({
       name: cleanName,
       email: cleanEmail,
@@ -123,9 +125,57 @@ router.post("/", async (req, res, next) => {
       message: cleanMessage
     });
 
+    // Send both emails.
+    // Email failure will not delete the saved contact message.
+    const emailResults = await Promise.allSettled([
+      // Notification email to the portfolio owner.
+      transporter.sendMail({
+        from: process.env.EMAIL_USER,
+        to: process.env.EMAIL_TO,
+        replyTo: cleanEmail,
+        subject: "New portfolio contact message",
+        text: `You received a new message through your portfolio contact form.
+
+Name: ${cleanName}
+Email: ${cleanEmail}
+Subject: ${cleanSubject || "Portfolio enquiry"}
+
+Message:
+${cleanMessage}`
+      }),
+
+      // Confirmation email to the visitor.
+      transporter.sendMail({
+        from: process.env.EMAIL_USER,
+        to: cleanEmail,
+        subject: "Thank you for contacting me",
+        text: `Hello ${cleanName},
+
+Thank you for contacting me through my portfolio website.
+
+I have received your message and will get back to you soon.
+
+Best regards`
+      })
+    ]);
+
+    const emailsSent = emailResults.every(
+      (result) => result.status === "fulfilled"
+    );
+
+    if (!emailsSent) {
+      console.error(
+        "One or more portfolio emails could not be sent.",
+        emailResults
+          .filter((result) => result.status === "rejected")
+          .map((result) => result.reason?.message)
+      );
+    }
+
     return res.status(201).json({
       success: true,
       message: "Contact message created successfully.",
+      emailStatus: emailsSent ? "sent" : "failed",
       data: { id: savedContact._id }
     });
   } catch (error) {

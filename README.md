@@ -1,67 +1,142 @@
-# Portfolio Backend
+# Portfolio Backend — REST API
 
-A beginner-friendly Node.js + Express API for the personal portfolio website.
+A backend application developed using **Node.js, Express.js, and MongoDB** to manage contact form submissions for my personal portfolio website.
 
-## Included
-- `GET /` — confirms the backend is running.
-- `GET /api/health` — health-check endpoint.
-- `POST /api/contact` — validates and stores contact form messages in MongoDB.
-- Environment variables for the database URL and allowed frontend origins.
+## 🌐 Live API
 
-## Requirements
+**Backend URL:**  
+https://portfolio-backend-65hb.onrender.com
+
+**Health Check:**  
+https://portfolio-backend-65hb.onrender.com/api/health
+
+## ✨ Features
+
+- RESTful API development using Express.js
+- Contact form data validation
+- MongoDB Atlas database integration
+- Complete CRUD operations:
+  - Create contact messages
+  - Retrieve all contact messages
+  - Retrieve an individual contact message
+  - Update contact messages
+  - Delete contact messages
+- Admin API key authentication for protected routes
+- Email notifications using Resend
+- CORS configuration for frontend integration
+- Environment variable configuration
+- Cloud deployment using Render
+
+## 🛠️ Technologies Used
+
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- JavaScript
+- Nodemailer (initial email integration)
+- Resend
+- Postman
+- Git and GitHub
+- Render
+
+## 📌 API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Backend status |
+| GET | `/api/health` | Health check |
+| POST | `/api/contact` | Create contact message |
+| GET | `/api/contact` | Retrieve all contacts |
+| GET | `/api/contact/:id` | Retrieve one contact |
+| PUT | `/api/contact/:id` | Update contact |
+| DELETE | `/api/contact/:id` | Delete contact |
+
+**Authentication:** Protected contact-management routes require the `x-admin-key` header.
+
+## 🚀 Run Locally
+
+### Requirements
+
 - Node.js and npm
-- MongoDB connection string (MongoDB Atlas or a local MongoDB server)
+- MongoDB Atlas account or local MongoDB
+- Postman (for API testing)
 
-## Setup on Windows
+### Installation
 
-1. Extract this ZIP file.
-2. Open the extracted `portfolio-backend` folder in VS Code.
-3. Open **Terminal → New Terminal**.
+1. Clone or download this repository.
+2. Open the project folder in Visual Studio Code.
+3. Open the terminal.
 4. Install dependencies:
 
-   ```powershell
-   npm install express cors dotenv mongoose
-   ```
-
-5. In VS Code, make a copy of `.env.example` and name the copy `.env`.
-6. Replace `your_mongodb_connection_string` with your MongoDB connection string.
-7. If your frontend runs at a different local address, add that exact origin to `FRONTEND_ORIGINS` in `.env`. Separate multiple origins with commas.
-8. Start the server:
-
-   ```powershell
-   npm run dev
-   ```
-
-9. Open `http://localhost:5000` in Chrome. You should see a JSON message confirming the API is running.
-
-## Test the endpoints
-
-Use Postman or another API client:
-
-- Method: `GET`
-- URL: `http://localhost:5000/api/health`
-
-To submit a contact message:
-
-- Method: `POST`
-- URL: `http://localhost:5000/api/contact`
-- Body type: `raw` → `JSON`
-
-Example body:
-
-```json
-{
-  "name": "Test Visitor",
-  "email": "visitor@example.com",
-  "subject": "Hello",
-  "message": "I would like to know more about your work."
-}
+```bash
+npm install
 ```
 
-A successful request returns HTTP `201`. Invalid input returns HTTP `400`.
+5. Create a `.env` file using `.env.example` as a template.
+6. Configure the required environment variables:
 
-## Important notes
-- Do not upload your `.env` file to GitHub. It is excluded by `.gitignore`.
-- The backend is separate from the static GitHub Pages frontend. Later, the contact form will send requests to the deployed backend URL.
-- The API does not yet include an admin dashboard, email notifications, or dynamic project/certificate management. Those can be added later if time permits.
-- Do not expose private admin routes publicly; authentication and authorization must be implemented before adding them.
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+FRONTEND_ORIGINS=http://localhost:5500,http://127.0.0.1:5500
+ADMIN_API_KEY=your_private_admin_key
+RESEND_API_KEY=your_resend_api_key
+EMAIL_TO=your_notification_email
+```
+
+7. Start the development server:
+
+```bash
+npm run dev
+```
+
+8. Open:
+
+`http://localhost:5000`
+
+## 🧪 API Testing
+
+The API was tested using Postman.
+
+The following operations were successfully verified on the deployed backend:
+
+- Create — HTTP 201 Created
+- Read all — HTTP 200 OK
+- Read one — HTTP 200 OK
+- Update — HTTP 200 OK
+- Delete — HTTP 200 OK
+
+Protected endpoints were tested using the `x-admin-key` request header.
+
+## 📧 Email Notifications
+
+The backend uses Resend to send email notifications when a visitor submits the portfolio contact form.
+
+The email integration was successfully tested with the deployed backend.
+
+## ☁️ Deployment
+
+The backend is deployed using Render.
+
+**Live URL:**  
+https://portfolio-backend-65hb.onrender.com
+
+## 🔐 Security Notes
+
+- Never upload `.env` to GitHub.
+- Keep database credentials, admin API keys, and Resend API keys private.
+- Protected API routes require admin authentication.
+- Configure allowed frontend origins using environment variables.
+
+## 👩‍💻 Developer
+
+**Rakshitha C R**
+
+- GitHub: https://github.com/rakshithacr13
+- LinkedIn: https://www.linkedin.com/in/rakshitha-c-r-27858b335
+- Email: rakshithacr8088@gmail.com
+
+---
+
+*This project demonstrates backend development, database integration, REST API design, authentication, email integration, and cloud deployment.*
